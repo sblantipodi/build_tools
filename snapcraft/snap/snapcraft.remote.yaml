@@ -21,6 +21,11 @@ platforms:
   amd64:
   arm64:
 
+plugs:
+  dot-config-systemd-user-luciferin_snap-dot-service:
+    interface: personal-files
+    write:
+      - $HOME/.config/systemd/user/luciferin_snap.service
 
 parts:
 
@@ -132,6 +137,7 @@ apps:
       - audio-record
       - serial-port
       - raw-usb
+      - dot-config-systemd-user-luciferin_snap-dot-service
     environment:
       TMPDIR: $XDG_RUNTIME_DIR
       DISABLE_WAYLAND: 1
